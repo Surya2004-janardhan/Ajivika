@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "ajivika",
+    "slug": "ajivika",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/main.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/main.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.ram123s.ajivika"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/main.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/main.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      },
+      "eas": {
+        "projectId": "ecfdc0c8-9b16-4424-b36e-413ec9ee0916"
+      }
+    }
+  }
+}
