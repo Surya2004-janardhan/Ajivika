@@ -1,50 +1,278 @@
-# Welcome to your Expo app 👋
+# Ajivika - Admin Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+The Ajivika Admin application is a comprehensive management platform designed for administrators to manage job placements, internships, and hackathons for educational institutions. It provides tools to post opportunities, track applications, analyze candidate data, and export reports.
 
-1. Install dependencies
+## Features
+
+### 📊 Dashboard & Analytics
+
+- **Job Overview**: View all posted jobs with status
+- **Application Tracking**: Monitor applications per job posting
+- **Candidate Analytics**: Statistics by year, campus, and other criteria
+- **Real-time Updates**: Live application counts and statistics
+
+### 💼 Job Management
+
+- **Post Jobs**: Create new job postings with detailed requirements
+- **Job Categories**: Support for Jobs, Internships, and Hackathons
+- **Eligibility Criteria**: Set specific requirements (gender, backlogs, year, group)
+- **Expiration Management**: Set expiry dates for automatic deactivation
+- **Job Deletion**: Remove outdated or cancelled postings
+
+### 📋 Application Management
+
+- **Application Dashboard**: View all applications for a specific job
+- **Advanced Filtering**: Search by roll number, name, email, contact, or group
+- **Campus-wise View**: Separate views for AEC and ACET campuses
+- **Detailed Profiles**: Complete applicant information display
+
+### 📈 Data Export
+
+- **Excel Export**: Export application data to Excel spreadsheets
+- **Comprehensive Reports**: Include all applicant details
+- **File Sharing**: Native sharing capabilities for generated reports
+
+### 🔍 Search & Filter
+
+- **Global Search**: Search across all jobs and applications
+- **Category Filters**: Filter by job type (Full-time, Internship, Hackathon)
+- **Status Filters**: Active vs expired jobs
+
+## Technical Architecture
+
+### Frontend
+
+- **Framework**: React Native with Expo
+- **Navigation**: React Navigation (Stack)
+- **State Management**: React Hooks
+- **UI Components**: Custom components with Expo Vector Icons
+- **Charts**: React Native Chart Kit for analytics
+- **File Operations**: Expo File System and Sharing
+
+### Backend Integration
+
+- **API Base URL**: `http://10.12.168.192:5000`
+- **HTTP Client**: Fetch API
+- **Data Format**: JSON
+
+## API Endpoints
+
+### Job Management
+
+```
+GET /jobs
+Response: Array of all job objects
+
+GET /jobs/:id
+Response: Detailed job object
+
+POST /jobs
+Body: {
+  job_title: string,
+  company_name: string,
+  location: string,
+  description: string,
+  requirements: string,
+  group: string,
+  salary: string,
+  eligibility: string,
+  job_type: string,
+  expiry_date: string,
+  type: string,
+  gender: string,
+  backlogs: number
+}
+Response: { success: boolean, message: string, jobId: number }
+
+DELETE /jobs/:jobId
+Response: { success: boolean, message: string }
+```
+
+### Application Tracking
+
+```
+GET /applications?userId={user_id}
+Response: Array of applications (same as student endpoint)
+
+GET /applications/check?user_id={user_id}&job_id={job_id}
+Response: { registered: boolean }
+
+GET /jobs/:jobId/dashboard
+Response: Array of applications for specific job
+```
+
+## Data Models
+
+### Job
+
+```javascript
+{
+  id: number,
+  job_title: string,
+  company_name: string,
+  location: string,
+  description: string,
+  requirements: string,
+  group: string,
+  salary: string,
+  eligibility: string,
+  job_type: string,
+  expiry_date: string,
+  posted_date: string,
+  type: string,
+  gender: string,
+  backlogs: number,
+  company_logo: string,
+  job_link: string
+}
+```
+
+### Application
+
+```javascript
+{
+  roll_number: string,
+  job_id: number,
+  name: string,
+  mail: string,
+  contact: string,
+  backlogs: number,
+  year_of_passedout: number,
+  group: string,
+  gender: string,
+  applied_date: string,
+  campus: string
+}
+```
+
+## Screen Flow
+
+1. **Home Screen**: Job management dashboard with add/edit/delete functionality
+2. **Job Dashboard Screen**: Detailed view of applications for a specific job
+3. **Add Job Modal**: Form to create new job postings
+
+## Installation & Setup
+
+1. **Install Dependencies**:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. **Start Development Server**:
 
    ```bash
-    npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
+3. **Run on Device/Emulator**:
+   ```bash
+   npm run android  # For Android
+   npm run ios      # For iOS
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Dependencies
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Core Dependencies
 
-## Get a fresh project
+- `expo`: ^52.0.46
+- `react-native`: 0.76.9
+- `react`: 18.3.1
+- `@react-navigation/native`: ^7.1.6
+- `@react-navigation/native-stack`: ^7.3.10
 
-When you're ready, run:
+### UI & Utilities
 
-```bash
-npm run reset-project
+- `@expo/vector-icons`: ^14.1.0
+- `react-native-chart-kit`: ^6.12.0
+- `@react-native-community/datetimepicker`: 8.2.0
+- `@react-native-picker/picker`: ^2.9.0
+- `expo-linear-gradient`: ^14.1.5
+- `moment`: ^2.30.1
+
+### File Operations
+
+- `expo-file-system`: ^18.1.10
+- `expo-sharing`: ^13.0.1
+- `xlsx`: ^0.18.5
+
+### Development
+
+- `jest`: ^29.2.1
+- `jest-expo`: ~52.0.6
+- `typescript`: ^5.3.3
+
+## Configuration
+
+Update `config.js` with your server IP:
+
+```javascript
+const CONFIG = {
+  API_BASE_URL: "http://YOUR_SERVER_IP:5000",
+};
+
+export default CONFIG;
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Database Schema
 
-## Learn more
+The application interacts with a MySQL database containing:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `jobs`: Job postings with eligibility criteria
+- `applications`: Student applications with profile data
+- `users`: Student profile information
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Key Features Explained
 
-## Join the community
+### Job Posting Form
 
-Join our community of developers creating universal apps.
+The add job modal includes comprehensive fields:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Basic Info**: Title, company, location, salary
+- **Details**: Description, requirements, eligibility
+- **Criteria**: Gender, backlogs limit, academic groups
+- **Type**: Job/Internship/Hackathon classification
+- **Dates**: Posting and expiry dates
+
+### Application Dashboard
+
+For each job, admins can:
+
+- View total applications count
+- Filter by campus (AEC/ACET)
+- Search by candidate details
+- Export data to Excel
+- View statistics by year and campus
+
+### Excel Export Functionality
+
+- Generates XLSX files with all application data
+- Includes headers for all fields
+- Supports sharing via native device sharing
+- Automatic filename generation with job title and date
+
+## Security Considerations
+
+- Direct database access through API endpoints
+- Input validation on job posting forms
+- Secure file operations for Excel export
+- No direct user authentication (admin access assumed)
+
+## Performance Optimizations
+
+- Efficient API calls with proper error handling
+- Local state management for UI responsiveness
+- Optimized FlatList rendering for large datasets
+- Background file generation for exports
+
+## Future Enhancements
+
+- [ ] User authentication for admins
+- [ ] Bulk job posting
+- [ ] Advanced analytics dashboard
+- [ ] Email notifications to candidates
+- [ ] Interview scheduling system
+- [ ] Application status management
+- [ ] Integration with ATS systems
